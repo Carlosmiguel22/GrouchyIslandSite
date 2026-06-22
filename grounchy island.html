@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Carlos Miguel">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#0d1117;
+            color:white;
+            scroll-behavior:smooth;
+        }
+
+        /* INTRO */
+        .hero{
+            width:100%;
+            height:100vh;
+            background-image:
+            linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)),
+            url("1779350723405.png");
+            background-size:cover;
+            background-position:center;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            padding:20px;
+            position: relative;
+        }
+
+        /* FIXO NA MONTANHA VERDE: Exatamente ao lado de "GROUCHY ISLAND" */
+        .autor{
+            position: absolute;
+            top: 14vh;       /* Alinha perfeitamente com a altura do título na montanha */
+            left: 86vw;        /* Empurra para o lado direito, logo a seguir ao "ISLAND" */
+            font-size: 18px;
+            color: #ffffff;
+            font-weight: bold;
+            white-space: nowrap;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9); /* Sombra preta para ler perfeitamente no verde */
+        }
+
+        .hero-content{
+            max-width:900px;
+            width: 100%;
+        }
+
+        .hero p{
+            font-size:22px;
+            line-height:1.8;
+            color:#e0e0e0;
+        }
+
+        section{
+            padding:80px 10%;
+        }
+
+        /* TÍTULOS AMARELOS POR PADRÃO */
+        .section-title{
+            font-size:42px;
+            margin-bottom:25px;
+            color:#ffd54f;
+        }
+
+        /* HISTÓRIA AMARELO */
+        .historia-title{
+            color:#ffd54f;
+        }
+
+        /* GAMEPLAY AMARELO */
+        .gameplay-title{
+            color:#ffd54f;
+        }
+
+        .card{
+            background:#161b22;
+            padding:30px;
+            border-radius:20px;
+            margin-top:20px;
+            box-shadow:0 0 15px rgba(0,0,0,0.4);
+        }
+
+        .btn{
+            display:inline-block;
+            margin-top:30px;
+            padding:15px 35px;
+            background:#ffffff;
+            color:#000000;
+            text-decoration:none;
+            border-radius:10px;
+            font-weight:bold;
+            transition:transform 0.2s, background 0.2s;
+        }
+
+        .btn:hover{
+            transform:scale(1.05);
+            background:#ffd54f;
+        }
+
+        /* BOTÃO JOGAR AGORA BRANCO */
+        .btn-play{
+            background:#ffffff;
+            color:#000000;
+            font-size:20px;
+            padding:18px 45px;
+            font-weight:bold;
+        }
+
+        .btn-play:hover{
+            background:#e5e5e5;
+            color:#000000;
+        }
+
+        footer{
+            text-align:center;
+            padding:30px;
+            background:black;
+            color:#888;
+        }
+
+        ul{
+            margin-top:15px;
+            padding-left:25px;
+        }
+
+        li{
+            margin-bottom:10px;
+        }
+
+        /* CARROSSEL */
+        .reviews-container{
+            position:relative;
+            max-width:600px;
+            margin:0 auto;
+            overflow:hidden;
+            min-height:180px;
+        }
+
+        .review-slide{
+            display:none;
+            text-align:center;
+            animation:fadeEffect 1s;
+        }
+
+        @keyframes fadeEffect{
+            from{opacity:0.4;}
+            to{opacity:1;}
+        }
+
+        .review-user{
+            font-weight:bold;
+            color:#ffd54f;
+            margin-bottom:8px;
+            font-size:18px;
+        }
+
+        .review-stars{
+            color:#ffb300;
+            font-size:20px;
+            margin-bottom:15px;
+            letter-spacing:2px;
+        }
+
+        .review-text{
+            font-style:italic;
+            color:#e0e0e0;
+            line-height:1.6;
+        }
+
+        .dots-container{
+            text-align:center;
+            margin-top:20px;
+        }
+
+        .dot{
+            height:10px;
+            width:10px;
+            margin:0 5px;
+            background-color:#444;
+            border-radius:50%;
+            display:inline-block;
+            transition:background-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dot.active{
+            background-color:#ffd54f;
+        }
+
+        /* TABELA E DETALHES DO JOGO */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .specs-column h3 {
+            color: #ffd54f;
+            margin-bottom: 15px;
+            font-size: 22px;
+            border-bottom: 2px solid #21262d;
+            padding-bottom: 8px;
+        }
+
+        .specs-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .specs-list li {
+            margin-bottom: 12px;
+            font-size: 16px;
+            color: #e0e0e0;
+        }
+
+        .specs-list strong {
+            color: #ffffff;
+        }
+
+        /* Ajuste para ecrãs mais pequenos/telemóveis */
+        @media (max-width: 1024px) {
+            .autor {
+                top: 13vh;
+                left: 75vw;
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+            section {
+                padding: 60px 5%;
+            }
+            .autor {
+                position: static;
+                display: block;
+                margin: 0 auto 20px auto;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main>
+
+    <div class="hero">
+        <p class="autor">Carlos Miguel</p>
+        
+        <div class="hero-content">
+            <a href="https://teu-utilizador.itch.io/grouchy-island" target="_blank" class="btn btn-play">Jogar no Itch.io</a>
+            <br>
+            <a href="#historia" class="btn">Saber Mais</a>
+        </div>
+    </div>
+
+    <section id="historia">
+        <h2 class="section-title historia-title">História</h2>
+        <div class="card">
+            <p>
+                O protagonista é um engenheiro idoso que escolheu viver sozinho numa ilha cheia de recursos naturais.
+                Um velho engenheiro ranzinza abandona o mundo moderno para viver isolado numa ilha rica em recursos naturais.
+                O objetivo não é fugir… é sobreviver e viver sozinho.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title gameplay-title">Gameplay</h2>
+        <div class="card">
+            <ul>
+                <li>Explora a ilha</li>
+                <li>Recolhe recursos</li>
+                <li>Cria ferramentas</li>
+                <li>Constrói abrigo</li>
+                <li>Sobrevive às noites</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Comentários</h2>
+        <div class="card">
+
+            <div class="reviews-container">
+                <div class="review-slide">
+                    <div class="review-user">@survival_geek</div>
+                    <div class="review-stars">★★★★★★</div>
+                    <p class="review-text">
+                        "A atmosfera deste jogo é fantástica. A mecânica de gerir a paciência e a energia do velho engenheiro ranzinza dá um toque único."
+                    </p>
+                </div>
+
+                <div class="review-slide">
+                    <div class="review-user">@GameCraft_PT</div>
+                    <div class="review-stars">★★★★☆☆</div>
+                    <p class="review-text">
+                        "O sistema de recolha de recursos funciona muito bem e a primeira noite é desafiante."
+                    </p>
+                </div>
+
+                <div class="review-slide">
+                    <div class="review-user">@Beatriz_Gamer</div>
+                    <div class="review-stars">★★★★★☆</div>
+                    <p class="review-text">
+                        "Visualmente simples mas muito viciante. Vale muito a pena testar."
+                    </p>
+                </div>
+
+                <div class="review-slide">
+                    <div class="review-user">@IndieHunter</div>
+                    <div class="review-stars">★★★☆☆☆</div>
+                    <p class="review-text">
+                        "O conceito da ilha rica em recursos é ótimo e tem potencial para crescer."
+                    </p>
+                </div>
+            </div>
+
+            <div class="dots-container">
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+                <span class="dot" onclick="currentSlide(4)"></span>
+            </div>
+
+        </div>
+    </section>
+
+    <section style="background: #090d13;">
+        <h2 class="section-title">Detalhes do Jogo</h2>
+        <div class="card">
+            <div class="specs-grid">
+                
+                <div class="specs-column">
+                    <h3>Ficha Técnico</h3>
+                    <ul class="specs-list">
+                        <li><strong>Género:</strong> Sobrevivência / Estratégia</li>
+                        <li><strong>Plataforma:</strong> Web (Navegador PC / Mobile)</li>
+                        <li><strong>Idioma:</strong> Português</li>
+                        <li><strong>Desenvolvedor:</strong> Carlos Miguel</li>
+                        <li><strong>Motor de Jogo:</strong> HTML5 / JavaScript</li>
+                    </ul>
+                </div>
+
+                <div class="specs-column">
+                    <h3>Requisitos Recomendados</h3>
+                    <ul class="specs-list">
+                        <li><strong>Navegador:</strong> Chrome, Firefox, Edge ou Safari atualizados</li>
+                        <li><strong>Dispositivo:</strong> PC, Portátil ou Smartphone</li>
+                        <li><strong>Ligação:</strong> Necessária para carregar o jogo no Itch.io</li>
+                        <li><strong>Controlos:</strong> Rato / Teclado ou Ecrã Tátil</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    Grouchy Island © 2026
+</footer>
+
+<script>
+let slideIndex = 1; 
+let slideTimeout;
+
+showSlides(slideIndex);
+
+function currentSlide(n) {
+    clearTimeout(slideTimeout); 
+    showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+    let i;
+    let slides = document.getElementsByClassName("review-slide");
+    let dots = document.getElementsByClassName("dot");
+
+    if (slides.length === 0) return; 
+
+    if (n > slides.length) { slideIndex = 1; }
+    if (n < 1) { slideIndex = slides.length; }
+
+    for (i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+    }
+
+    for (i = 0; i < dots.length; i++) {
+        dots[i].className = dots[i].className.replace(" active", "");
+    }
+
+    slides[slideIndex - 1].style.display = "block";
+    dots[slideIndex - 1].className += " active";
+
+    slideIndex++;
+    slideTimeout = setTimeout(() => showSlides(slideIndex), 5000);
+}
+</script>
+
+</body>
+</html>g
